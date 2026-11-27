@@ -44,6 +44,18 @@ const clasificacionColor = (c?: string) => {
     return 'text-orange-300';
 };
 
+const formatDateTime = (dateVal?: string | Date): string => {
+    if (!dateVal) return '—';
+    const d = new Date(dateVal);
+    if (isNaN(d.getTime())) return '—';
+    const day = String(d.getDate()).padStart(2, '0');
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const year = d.getFullYear();
+    const hours = String(d.getHours()).padStart(2, '0');
+    const minutes = String(d.getMinutes()).padStart(2, '0');
+    return `${day}/${month}/${year} ${hours}:${minutes}`;
+};
+
 // ─── Main Layout Component ────────────────────────────────────────────────────
 const PacientePerfil: React.FC = () => {
     const { id } = useParams<{ id: string }>();
@@ -51,6 +63,7 @@ const PacientePerfil: React.FC = () => {
     const location = useLocation();
 
     const [paciente, setPaciente] = useState<Paciente | null>(null);
+    const [usuarioNombre, setUsuarioNombre] = useState<string>('PACIENTE');
     const [loading, setLoading] = useState(true);
     const [stats, setStats] = useState({ citas: 0, planes: 0, pagos: 0, totalPagado: 0 });
 
@@ -86,7 +99,22 @@ const PacientePerfil: React.FC = () => {
                     api.get(`/pagos/paciente/${id}`),
                     api.get(`/proformas/paciente/${id}`),
                 ]);
-                if (pacRes.status === 'fulfilled') setPaciente(pacRes.value.data);
+                if (pacRes.status === 'fulfilled') {
+                    const pacData: any = pacRes.value.data;
+                    setPaciente(pacData);
+                    if (pacData?.usuario?.name) {
+                        setUsuarioNombre(pacData.usuario.name);
+                    } else if (pacData?.usuarioId) {
+                        try {
+                            const userRes = await api.get(`/users/${pacData.usuarioId}`);
+                            setUsuarioNombre(userRes.data?.name || 'PACIENTE');
+                        } catch {
+                            setUsuarioNombre('PACIENTE');
+                        }
+                    } else {
+                        setUsuarioNombre('PACIENTE');
+                    }
+                }
                 const citas = agendaRes.status === 'fulfilled'
                     ? (Array.isArray(agendaRes.value.data) ? agendaRes.value.data : agendaRes.value.data?.data ?? []).length
                     : 0;
@@ -200,13 +228,35 @@ const PacientePerfil: React.FC = () => {
                     </div>
                     <div className="flex items-center gap-4 flex-shrink-0">
                         {paciente.clasificacion && (
-                            <div className="text-center">
+                            <div className="text-center pr-3 border-r border-white/20">
                                 <div className="text-[9px] text-blue-200 uppercase tracking-widest mb-0.5">Clasificación</div>
                                 <div className={`text-3xl font-black drop-shadow ${clasificacionColor(paciente.clasificacion)}`}>
                                     {paciente.clasificacion}
                                 </div>
                             </div>
                         )}
+                        <div className="bg-white/10 rounded-xl px-3 py-2 text-[11px] text-blue-100 space-y-1 border border-white/15">
+                            <div className="flex items-center justify-between gap-3">
+                                <span className="text-[9px] text-blue-200 uppercase tracking-wider font-bold">Creado:</span>
+                                <span className="font-semibold text-white">
+                                    {formatDateTime((paciente as any).createdAt)}
+                                    {' · '}
+                                    <span className="text-amber-300 font-bold">
+                                        {usuarioNombre}
+                                    </span>
+                                </span>
+                            </div>
+                            <div className="flex items-center justify-between gap-3">
+                                <span className="text-[9px] text-blue-200 uppercase tracking-wider font-bold">Actualizado:</span>
+                                <span className="font-semibold text-white">
+                                    {formatDateTime((paciente as any).updatedAt)}
+                                    {' · '}
+                                    <span className="text-amber-300 font-bold">
+                                        {usuarioNombre}
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 

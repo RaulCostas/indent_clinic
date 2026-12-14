@@ -63,7 +63,8 @@ const PacientePerfil: React.FC = () => {
     const location = useLocation();
 
     const [paciente, setPaciente] = useState<Paciente | null>(null);
-    const [usuarioNombre, setUsuarioNombre] = useState<string>('PACIENTE');
+    const [creadoPorNombre, setCreadoPorNombre] = useState<string>('PACIENTE');
+    const [actualizadoPorNombre, setActualizadoPorNombre] = useState<string>('PACIENTE');
     const [loading, setLoading] = useState(true);
     const [stats, setStats] = useState({ citas: 0, planes: 0, pagos: 0, totalPagado: 0 });
 
@@ -102,18 +103,36 @@ const PacientePerfil: React.FC = () => {
                 if (pacRes.status === 'fulfilled') {
                     const pacData: any = pacRes.value.data;
                     setPaciente(pacData);
+
+                    let creatorName = 'PACIENTE';
                     if (pacData?.usuario?.name) {
-                        setUsuarioNombre(pacData.usuario.name);
+                        creatorName = pacData.usuario.name;
                     } else if (pacData?.usuarioId) {
                         try {
                             const userRes = await api.get(`/users/${pacData.usuarioId}`);
-                            setUsuarioNombre(userRes.data?.name || 'PACIENTE');
+                            creatorName = userRes.data?.name || 'PACIENTE';
                         } catch {
-                            setUsuarioNombre('PACIENTE');
+                            creatorName = 'PACIENTE';
                         }
-                    } else {
-                        setUsuarioNombre('PACIENTE');
                     }
+                    setCreadoPorNombre(creatorName);
+
+                    let updaterName = creatorName;
+                    if (pacData?.actualizadoPor?.name) {
+                        updaterName = pacData.actualizadoPor.name;
+                    } else if (pacData?.actualizadoPorId) {
+                        if (pacData.actualizadoPorId === pacData.usuarioId) {
+                            updaterName = creatorName;
+                        } else {
+                            try {
+                                const userRes = await api.get(`/users/${pacData.actualizadoPorId}`);
+                                updaterName = userRes.data?.name || creatorName;
+                            } catch {
+                                updaterName = creatorName;
+                            }
+                        }
+                    }
+                    setActualizadoPorNombre(updaterName);
                 }
                 const citas = agendaRes.status === 'fulfilled'
                     ? (Array.isArray(agendaRes.value.data) ? agendaRes.value.data : agendaRes.value.data?.data ?? []).length
@@ -242,7 +261,7 @@ const PacientePerfil: React.FC = () => {
                                     {formatDateTime((paciente as any).createdAt)}
                                     {' · '}
                                     <span className="text-amber-300 font-bold">
-                                        {usuarioNombre}
+                                        {creadoPorNombre}
                                     </span>
                                 </span>
                             </div>
@@ -252,7 +271,7 @@ const PacientePerfil: React.FC = () => {
                                     {formatDateTime((paciente as any).updatedAt)}
                                     {' · '}
                                     <span className="text-amber-300 font-bold">
-                                        {usuarioNombre}
+                                        {actualizadoPorNombre}
                                     </span>
                                 </span>
                             </div>

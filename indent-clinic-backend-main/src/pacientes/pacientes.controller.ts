@@ -86,7 +86,10 @@ export class PacientesController {
     }
 
     @Patch(':id')
-    update(@Param('id') id: string, @Body() updatePacienteDto: UpdatePacienteDto) {
+    update(@Param('id') id: string, @Body() updatePacienteDto: UpdatePacienteDto, @Req() req: any) {
+        if (req.user && req.user.id && !updatePacienteDto.actualizadoPorId) {
+            updatePacienteDto.actualizadoPorId = req.user.id;
+        }
         return this.pacientesService.update(+id, updatePacienteDto);
     }
 

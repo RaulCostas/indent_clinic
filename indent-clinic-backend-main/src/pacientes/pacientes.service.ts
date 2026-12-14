@@ -1,6 +1,6 @@
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException, OnModuleInit } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Repository, ILike } from 'typeorm';
+import { Repository, ILike, DataSource } from 'typeorm';
 import { Paciente } from './entities/paciente.entity';
 import { CreatePacienteDto } from './dto/create-paciente.dto';
 import { CreateQuickPacienteDto } from './dto/create-quick-paciente.dto';
@@ -11,13 +11,25 @@ import { getBoliviaDate } from '../common/utils/date.utils';
 import { LocalStorageService } from '../common/storage/local-storage.service';
 
 @Injectable()
-export class PacientesService {
+export class PacientesService implements OnModuleInit {
     constructor(
         @InjectRepository(Paciente)
         private pacientesRepository: Repository<Paciente>,
         private readonly storageService: LocalStorageService,
         private readonly localStorageService: LocalStorageService,
+        private readonly dataSource: DataSource,
     ) { }
+
+    async onModuleInit() {
+        try {
+            await this.dataSource.query(`
+                ALTER TABLE pacientes
+                ADD COLUMN IF NOT EXISTS "actualizadoPorId" INTEGER;
+            `);
+        } catch (e: any) {
+            console.error('[PacientesService] Auto-migration notice:', e.message);
+        }
+    }
     
     private formatPhoneNumber(celular: string): string {
         if (!celular) return celular;
@@ -132,6 +144,10 @@ export class PacientesService {
             }
         }
 
+        if (createPacienteDto.usuarioId && !createPacienteDto.actualizadoPorId) {
+            createPacienteDto.actualizadoPorId = createPacienteDto.usuarioId;
+        }
+
         const paciente = this.pacientesRepository.create(createPacienteDto);
         return await this.pacientesRepository.save(paciente);
     }
@@ -165,6 +181,7 @@ export class PacientesService {
             direccion_responsable: '',
             telefono_responsable: '',
             ...dto,
+            actualizadoPorId: dto.usuarioId ?? null,
             nombre: (dto.nombre || '').trim(),
             paterno: (dto.paterno || '').trim(),
             materno: (dto.materno || '').trim(),
@@ -251,13 +268,16 @@ export class PacientesService {
     async findOne(id: number): Promise<Paciente> {
         const paciente = await this.pacientesRepository.findOne({ 
             where: { id }, 
-            relations: ['fichaMedica', 'historiaClinica', 'clinica', 'usuario'] 
+            relations: ['fichaMedica', 'historiaClinica', 'clinica', 'usuario', 'actualizadoPor'] 
         });
         if (!paciente) {
             throw new Error('Paciente not found');
         }
         if (paciente.usuario) {
             delete (paciente.usuario as any).password;
+        }
+        if (paciente.actualizadoPor) {
+            delete (paciente.actualizadoPor as any).password;
         }
         return paciente;
     }
@@ -308,8 +328,18 @@ export class PacientesService {
         if (updatePacienteDto.paterno) updatePacienteDto.paterno = updatePacienteDto.paterno.trim();
         if (updatePacienteDto.materno) updatePacienteDto.materno = updatePacienteDto.materno.trim();
 
-        // Merge main patient data
-        this.pacientesRepository.merge(paciente, updatePacienteDto);
+        // Preserve original creator (usuarioId) and track updater in actualizadoPorId
+        const updaterId = updatePacienteDto.actualizadoPorId ?? updatePacienteDto.usuarioId;
+        const { usuarioId: _ignoreCreatorId, actualizadoPorId: _ignoreUpdaterId, ...dtoToMerge } = updatePacienteDto;
+
+        // Merge main patient data without overwriting original creator
+        this.pacientesRepository.merge(paciente, dtoToMerge);
+
+        if (updaterId !== undefined) {
+            paciente.actualizadoPorId = updaterId;
+            // Update relation object so TypeORM persists the new FK instead of the stale loaded relation
+            paciente.actualizadoPor = updaterId ? ({ id: updaterId } as any) : null;
+        }
 
         // Handle nested FichaMedica manually if needed
         if (updatePacienteDto.fichaMedica) {

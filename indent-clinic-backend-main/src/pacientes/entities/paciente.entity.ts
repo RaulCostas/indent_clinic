@@ -100,6 +100,13 @@ export class Paciente {
     @JoinColumn({ name: 'usuarioId' })
     usuario: User;
 
+    @Column({ nullable: true })
+    actualizadoPorId: number | null;
+
+    @ManyToOne(() => User, { nullable: true })
+    @JoinColumn({ name: 'actualizadoPorId' })
+    actualizadoPor: User | null;
+
     @OneToOne(() => FichaMedica, (ficha) => ficha.paciente, { cascade: true })
     @JoinColumn({ name: 'fichaMedicaId' })
     fichaMedica: FichaMedica;

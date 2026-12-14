@@ -110,7 +110,8 @@ const PacienteList: React.FC = () => {
 
         if (result.isConfirmed) {
             try {
-                await api.patch(`/pacientes/${id}`, { estado: 'inactivo' });
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                await api.patch(`/pacientes/${id}`, { estado: 'inactivo', ...(user?.id ? { actualizadoPorId: user.id } : {}) });
                 await Swal.fire({
                     icon: 'success',
                     title: '¡Paciente dado de baja!',
@@ -144,7 +145,8 @@ const PacienteList: React.FC = () => {
 
         if (result.isConfirmed) {
             try {
-                await api.patch(`/pacientes/${id}`, { estado: 'activo' });
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                await api.patch(`/pacientes/${id}`, { estado: 'activo', ...(user?.id ? { actualizadoPorId: user.id } : {}) });
                 await Swal.fire({
                     icon: 'success',
                     title: '¡Paciente reactivado!',

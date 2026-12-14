@@ -107,6 +107,10 @@ export class CreatePacienteDto {
     usuarioId?: number;
 
     @IsOptional()
+    @IsNumber()
+    actualizadoPorId?: number;
+
+    @IsOptional()
     @IsString()
     firmaFC?: string;
 }

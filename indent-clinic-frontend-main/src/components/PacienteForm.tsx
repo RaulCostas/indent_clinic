@@ -279,11 +279,11 @@ const PacienteForm: React.FC = () => {
         try {
             const finalCelular = countryCode === '+0' ? localCelular : `${countryCode}${localCelular}`;
             const user = JSON.parse(localStorage.getItem('user') || '{}');
-            const payload = { 
+            const payload: any = { 
                 ...formData, 
                 celular: finalCelular,
                 clinicaId: isEditing ? formData.clinicaId : (clinicaSeleccionada || undefined),
-                usuarioId: user.id,
+                ...(isEditing ? { actualizadoPorId: user.id } : { usuarioId: user.id, actualizadoPorId: user.id }),
                 fichaMedica: {
                     ...formData.fichaMedica,
                     usuarioId: user.id
@@ -325,11 +325,11 @@ const PacienteForm: React.FC = () => {
             const finalCelular = countryCode === '+0' ? localCelular : `${countryCode}${localCelular}`;
 
             const user = JSON.parse(localStorage.getItem('user') || '{}');
-            const payload = {
+            const payload: any = {
                 ...formData,
                 celular: finalCelular,
                 clinicaId: isEditing ? formData.clinicaId : (clinicaSeleccionada || undefined),
-                usuarioId: user.id,
+                ...(isEditing ? { actualizadoPorId: user.id } : { usuarioId: user.id, actualizadoPorId: user.id }),
                 fichaMedica: {
                     ...formData.fichaMedica,
                     usuarioId: user.id

@@ -83,6 +83,7 @@ import PacienteTabImagenes from './components/PacienteTabImagenes';
 
 import { ThemeProvider } from './context/ThemeContext';
 import IdleTimeoutHandler from './components/IdleTimeoutHandler';
+import AutoUpdateWatcher from './components/AutoUpdateWatcher';
 
 const RootRedirect = () => {
     const user = localStorage.getItem('user');
@@ -93,6 +94,7 @@ function App() {
     return (
         <Router>
             <IdleTimeoutHandler />
+            <AutoUpdateWatcher />
             <ChatProvider>
                 <CorreosProvider>
                     <ThemeProvider>

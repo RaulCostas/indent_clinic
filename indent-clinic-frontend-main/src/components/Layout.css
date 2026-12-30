@@ -26,6 +26,7 @@ body {
 .dashboard-container {
   display: flex;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   position: relative;
   /* Added for absolute positioning context */
@@ -152,8 +153,10 @@ body {
 
 .content-area {
   flex: 1;
-  padding: 30px;
+  padding: 24px 30px;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: max(24px, env(safe-area-inset-bottom, 0px));
 }
 
 /* Scrollbar Styling */
@@ -275,21 +278,8 @@ body {
   pointer-events: auto;
 }
 
-/* Responsive Support */
-@media (max-width: 991px) {
-
-  /* Hide user name on medium screens */
-  .user-name {
-    display: none;
-  }
-
-  .sidebar {
-    width: 200px;
-    /* Slimmer sidebar */
-  }
-}
-
-@media (max-width: 768px) {
+/* Responsive Support (Tablets <= 1023px & Mobile <= 768px) */
+@media (max-width: 1023px) {
   .dashboard-container {
     flex-direction: column;
   }
@@ -299,15 +289,16 @@ body {
     left: 0;
     top: 0;
     height: 100vh;
-    width: 250px;
+    height: 100dvh;
+    width: 260px;
+    max-width: 82vw;
+    padding-bottom: max(20px, env(safe-area-inset-bottom, 0px));
     transform: translateX(-100%);
-    /* Hide off-screen */
-    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.25);
   }
 
   .sidebar.active {
     transform: translateX(0);
-    /* Slide in */
   }
 
   .close-sidebar-btn {
@@ -315,9 +306,31 @@ body {
   }
 
   .hamburger-btn {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 
+  .top-header {
+    padding: 0 16px;
+    padding-top: env(safe-area-inset-top, 0px);
+    height: auto;
+    min-height: var(--header-height);
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+
+  .content-area {
+    padding: 16px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .user-name {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
   .user-profile-header {
     margin-right: 0;
   }
@@ -336,20 +349,18 @@ body {
   }
 
   .top-header {
-    padding: 0 10px;
-    height: auto;
-    min-height: var(--header-height);
-    flex-wrap: nowrap;
-    overflow: visible;
+    padding: 4px 10px;
+    padding-top: max(4px, env(safe-area-inset-top, 0px));
   }
 
   .content-area {
-    padding: 15px;
+    padding: 10px;
+    padding-bottom: max(16px, env(safe-area-inset-bottom, 0px));
   }
 
   /* Adjust header buttons spacing */
   .header-buttons {
-    gap: 4px;
+    gap: 2px;
     align-items: center;
   }
 
@@ -358,6 +369,7 @@ body {
     display: flex !important;
     margin-right: 4px !important;
     gap: 4px !important;
+    min-width: 0;
   }
 
   .clinic-label-mobile-hide {
@@ -365,9 +377,16 @@ body {
   }
 
   .clinic-selector-header select {
-    max-width: 120px;
+    max-width: 130px;
     padding-left: 8px !important;
-    padding-right: 24px !important;
+    padding-right: 22px !important;
     font-size: 13px !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .clinic-selector-header select {
+    max-width: 105px;
+    font-size: 12px !important;
   }
 }

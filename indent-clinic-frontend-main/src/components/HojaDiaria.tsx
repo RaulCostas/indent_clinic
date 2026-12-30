@@ -622,7 +622,7 @@ const HojaDiaria: React.FC = () => {
                     icon: 'warning',
                     title: '<span style="color: #e11d48;">Descuadre en Pagos</span>',
                     html: htmlDiff,
-                    width: '650px',
+                    width: window.innerWidth < 700 ? '95%' : '650px',
                     confirmButtonText: 'Entendido',
                     confirmButtonColor: '#3b82f6',
                     customClass: {

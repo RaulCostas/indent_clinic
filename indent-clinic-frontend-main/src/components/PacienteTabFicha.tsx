@@ -56,7 +56,7 @@ const PacienteTabFicha: React.FC = () => {
     );
 
     return (
-        <div className="content-card bg-white dark:bg-gray-800 shadow-xl rounded-2xl p-6 transition-colors">
+        <div className="content-card bg-white dark:bg-gray-800 shadow-xl rounded-2xl p-4 sm:p-6 transition-colors">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
                 {/* — Datos Personales ─────────────────────────────────────── */}
@@ -64,7 +64,7 @@ const PacienteTabFicha: React.FC = () => {
                     <h3 className="text-base font-bold text-gray-700 dark:text-gray-300 mb-4 flex items-center gap-2 border-b dark:border-gray-700 pb-2">
                         <User size={16} className="text-blue-500" /> Datos Personales
                     </h3>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Field label="Ap. Paterno" value={paciente.paterno} />
                         <Field label="Ap. Materno" value={paciente.materno} />
                         <Field label="Nombres" value={paciente.nombre} />
@@ -78,7 +78,7 @@ const PacienteTabFicha: React.FC = () => {
                     <h3 className="text-base font-bold text-gray-700 dark:text-gray-300 mt-6 mb-4 flex items-center gap-2 border-b dark:border-gray-700 pb-2">
                         <User size={16} className="text-blue-500" /> Contacto
                     </h3>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Field label="Dirección" value={paciente.direccion} />
                         <Field label="Teléfono" value={paciente.telefono} />
                         <Field label="Celular" value={paciente.celular} />
@@ -90,7 +90,7 @@ const PacienteTabFicha: React.FC = () => {
                     <h3 className="text-base font-bold text-gray-700 dark:text-gray-300 mt-6 mb-4 flex items-center gap-2 border-b dark:border-gray-700 pb-2">
                         <User size={16} className="text-amber-500" /> Responsable
                     </h3>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <Field label="Nombre Responsable" value={paciente.responsable} />
                         <Field label="Parentesco" value={paciente.parentesco} />
                         <Field label="Dirección Responsable" value={paciente.direccion_responsable} />

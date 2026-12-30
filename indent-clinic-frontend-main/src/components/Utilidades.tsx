@@ -699,7 +699,7 @@ const Utilidades: React.FC = () => {
                     <div className="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
                         <div className="fixed inset-0 bg-gray-500 dark:bg-gray-900 bg-opacity-75 dark:bg-opacity-80 transition-opacity" onClick={closeModal} aria-hidden="true"></div>
                         <span className="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-                        <div className={`inline-block align-bottom bg-white dark:bg-gray-800 rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:w-full ${selectedDetail.title.includes('Ingresos') || selectedDetail.title.includes('Otros Ingresos') || selectedDetail.title.includes('Egresos Diarios') || selectedDetail.title.includes('Pagos a Laboratorios') || selectedDetail.title.includes('Pagos de Pedidos') || selectedDetail.title.includes('Pagos a Doctores') || selectedDetail.title.includes('Pagos de Gastos Fijos') ? 'sm:max-w-5xl' : 'sm:max-w-2xl'}`}>
+                        <div className={`inline-block align-bottom bg-white dark:bg-gray-800 rounded-lg text-left overflow-hidden shadow-xl transform transition-all w-full max-w-[calc(100vw-1.5rem)] sm:my-8 sm:align-middle sm:w-full ${selectedDetail.title.includes('Ingresos') || selectedDetail.title.includes('Otros Ingresos') || selectedDetail.title.includes('Egresos Diarios') || selectedDetail.title.includes('Pagos a Laboratorios') || selectedDetail.title.includes('Pagos de Pedidos') || selectedDetail.title.includes('Pagos a Doctores') || selectedDetail.title.includes('Pagos de Gastos Fijos') ? 'sm:max-w-5xl' : 'sm:max-w-2xl'}`}>
                             <div className="bg-white dark:bg-gray-800 px-4 pt-5 pb-4 sm:p-6 sm:pb-4 transition-colors">
                                 <div className="sm:flex sm:items-start">
                                     <div className="mt-3 text-center sm:mt-0 sm:ml-4 sm:text-left w-full">
@@ -709,7 +709,7 @@ const Utilidades: React.FC = () => {
                                         <div className="mt-4">
 
 
-                                            <div className="max-h-96 overflow-y-auto">
+                                            <div className="max-h-96 overflow-auto">
                                                 <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                                                     <thead className="bg-gray-50 dark:bg-gray-700">
                                                         {selectedDetail.title === 'Otros Ingresos' ? (

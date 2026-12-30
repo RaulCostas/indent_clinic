@@ -208,7 +208,8 @@ const PublicPacienteForm: React.FC = () => {
         } else {
             setFormData(prev => ({
                 ...prev,
-                [name]: value
+                [name]: value,
+                ...(name === 'seguro_medico' && value === 'PRIVADO' ? { fecha_vencimiento: '' } : {})
             }));
         }
     };
@@ -232,6 +233,7 @@ const PublicPacienteForm: React.FC = () => {
             const finalCelular = countryCode === '+0' ? localCelular : `${countryCode}${localCelular}`;
             const payload = { 
                 ...formData, 
+                fecha_vencimiento: formData.seguro_medico === 'PRIVADO' ? null : (formData.fecha_vencimiento || null),
                 celular: finalCelular,
                 clinicaId: resolvedClinicaId || 1
             };
@@ -573,18 +575,20 @@ const PublicPacienteForm: React.FC = () => {
                                 </div>
                             </div>
                         )}
-                        <div>
-                            <label className="block mb-1 font-medium text-gray-700">Vencimiento Seguro:</label>
-                            <div className="relative">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
-                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                                </svg>
-                                <input type="date" name="fecha_vencimiento" value={formData.fecha_vencimiento} onChange={handleChange} className="w-full pl-10 pr-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        {formData.seguro_medico !== 'PRIVADO' && (
+                            <div>
+                                <label className="block mb-1 font-medium text-gray-700">Vencimiento Seguro:</label>
+                                <div className="relative">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 pointer-events-none">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                                    </svg>
+                                    <input type="date" name="fecha_vencimiento" value={formData.fecha_vencimiento || ''} onChange={handleChange} className="w-full pl-10 pr-3 py-2 rounded-lg border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                                </div>
                             </div>
-                        </div>
+                        )}
                     </div>
                 </fieldset>
 

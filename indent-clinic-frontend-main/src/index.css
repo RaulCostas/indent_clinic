@@ -46,7 +46,21 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  min-height: 100dvh;
   font-size: 16px;
+  overflow-wrap: break-word;
+}
+
+img,
+video {
+  max-inline-size: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 h1 {
@@ -154,30 +168,39 @@ button:focus-visible {
   -webkit-overflow-scrolling: touch;
 }
 
-@media (max-width: 768px) {
+/* Comfortable touch targets on phones & tablets (excluding checkboxes/radios) */
+@media (pointer: coarse) {
+  :where(button, select, input:not([type="checkbox"]):not([type="radio"])) {
+    min-height: 44px;
+  }
+}
 
+@media (max-width: 1023px) {
+  .content-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 768px) {
   /* Stack flex containers that are rows by default on desktop */
   .flex-responsively {
     flex-direction: column !important;
   }
 
-  /* Make inputs taller for touch */
-  input,
-  select,
-  button {
-    min-height: 44px;
+  .content-card {
+    padding: 12px;
   }
 
   /* Adjust headings */
   h1 {
-    font-size: 2em;
+    font-size: 1.75em;
   }
 
   h2 {
-    font-size: 1.5em;
+    font-size: 1.35em;
   }
 
   h3 {
-    font-size: 1.25em;
+    font-size: 1.15em;
   }
 }

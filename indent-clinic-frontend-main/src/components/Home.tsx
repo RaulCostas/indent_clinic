@@ -266,7 +266,7 @@ const Home: React.FC = () => {
     };
 
     return (
-        <div className="content-card dark:bg-gray-800 p-8 rounded-xl shadow-sm transition-colors duration-200">
+        <div className="content-card dark:bg-gray-800 p-4 sm:p-8 rounded-xl shadow-sm transition-colors duration-200">
             <h1 className="text-3xl font-bold text-gray-800 dark:text-white mb-2 text-center">
                 {clinicaActual ? `Bienvenido a ${clinicaActual.nombre}` : 'Bienvenidos'}
             </h1>
@@ -290,13 +290,13 @@ const Home: React.FC = () => {
                         </h2>
 
                         {/* Toolbar: Mostrando + Filter */}
-                        <div className="flex items-center justify-between mb-2 gap-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-3">
                             <div className="text-gray-600 dark:text-gray-400 text-sm">
                                 Mostrando {filtered.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1} - {Math.min(currentPage * itemsPerPage, filtered.length)} de {filtered.length} registro{filtered.length !== 1 ? 's' : ''}
                                 {selectedDoctor && <span className="ml-2 text-yellow-600 dark:text-yellow-400">(filtrado)</span>}
                             </div>
-                            <div className="flex items-center gap-2">
-                                <div className="relative min-w-[220px]">
+                            <div className="flex items-center gap-2 w-full sm:w-auto">
+                                <div className="relative w-full sm:min-w-[220px]">
                                     <SearchableSelect
                                         options={doctoresUnicos.map(d => ({
                                             id: d,

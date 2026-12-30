@@ -112,7 +112,7 @@ const EstadisticasModal: React.FC<EstadisticasModalProps> = ({ isOpen, onClose }
                     )}
                 </svg>
 
-                <div className="grid grid-cols-3 gap-4 w-full">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
                     <div className="text-center p-3 bg-red-50 dark:bg-red-900/20 rounded-lg">
                         <div className="text-2xl font-bold text-red-600 dark:text-red-400">{estadisticas.Malo}</div>
                         <div className="text-sm text-red-700 dark:text-red-300">Malo</div>

@@ -1,8 +1,8 @@
 /* ChatWidget.css */
 .chat-widget-container {
     position: fixed;
-    bottom: 20px;
-    right: 20px;
+    bottom: max(16px, env(safe-area-inset-bottom, 0px));
+    right: max(16px, env(safe-area-inset-right, 0px));
     z-index: 1000;
     display: flex;
     flex-direction: column;
@@ -69,15 +69,17 @@
 }
 
 .chat-window {
-    width: 350px;
-    height: 450px;
+    width: min(350px, calc(100vw - 24px));
+    width: min(350px, calc(100dvw - 24px));
+    height: min(450px, calc(100vh - 110px));
+    height: min(450px, calc(100dvh - 110px));
     background-color: white;
     border-radius: 12px;
     box-shadow: 0 5px 30px rgba(0, 0, 0, 0.15);
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
     animation: slideIn 0.3s ease-out;
     border: 1px solid #e5e7eb;
 }

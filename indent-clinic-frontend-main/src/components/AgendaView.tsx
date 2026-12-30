@@ -551,7 +551,7 @@ const AgendaView: React.FC = () => {
     // ... logic up to return
 
     return (
-        <div className="flex flex-col h-[85vh] p-2 xl:p-5">
+        <div className="flex flex-col h-[calc(100dvh-95px)] min-h-[600px] p-1 sm:p-2 xl:p-5">
             {/* Main View Header */}
             <div className="flex flex-col xl:flex-row justify-between items-center mb-2 xl:mb-6 no-print gap-2 xl:gap-4">
                 <div className="flex items-center gap-4">
@@ -564,7 +564,7 @@ const AgendaView: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="flex gap-2 flex-wrap justify-center xl:justify-end items-center flex-1 max-w-[550px]">
+                <div className="flex gap-2 flex-wrap justify-center xl:justify-end items-center w-full flex-1 max-w-full xl:max-w-[550px]">
                     <button
                         onClick={() => setShowManual(true)}
                         className="bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 p-1.5 rounded-full flex items-center justify-center w-[30px] h-[30px] text-sm text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors self-center mr-2 flex-shrink-0"
@@ -983,7 +983,7 @@ const AgendaView: React.FC = () => {
                                     )}
                                 </h2>
                             </div>
-                            <div className="p-0 overflow-y-auto flex-1 dark:bg-gray-800">
+                            <div className="p-0 overflow-auto flex-1 dark:bg-gray-800">
                                 {patientHistory.length === 0 ? (
                                     <p className="text-center text-gray-500 dark:text-gray-400 p-8">No hay citas registradas para este paciente.</p>
                                 ) : (

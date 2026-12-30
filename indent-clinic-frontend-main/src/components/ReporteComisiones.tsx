@@ -636,7 +636,7 @@ const ReporteComisiones: React.FC = () => {
                                     </div>
                                 </div>
 
-                                <div className="overflow-hidden rounded-xl border border-gray-100 dark:border-gray-700">
+                                <div className="overflow-x-auto rounded-xl border border-gray-100 dark:border-gray-700">
                                     <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                                         <thead className="bg-gray-50 dark:bg-gray-700/50">
                                             <tr>

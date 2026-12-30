@@ -1049,7 +1049,7 @@ const Layout: React.FC = () => {
             <div className="main-content">
                 <header className="top-header">
                     <div className="header-left">
-                        <button className="hamburger-btn" onClick={toggleSidebar}>
+                        <button className="hamburger-btn" onClick={toggleSidebar} aria-label="Abrir menú de navegación">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <line x1="3" y1="12" x2="21" y2="12"></line>
                                 <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -1100,6 +1100,7 @@ const Layout: React.FC = () => {
                                 onClick={() => navigate('/correos')}
                                 className="header-icon-btn relative dark:text-white"
                                 title="Correos"
+                                aria-label="Correos"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
@@ -1120,6 +1121,7 @@ const Layout: React.FC = () => {
                                 onClick={() => navigate('/')}
                                 className="header-icon-btn dark:text-white"
                                 title="Inicio"
+                                aria-label="Inicio"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -1130,6 +1132,7 @@ const Layout: React.FC = () => {
                                 onClick={handleLogout}
                                 className="header-icon-btn logout-header-btn dark:text-white"
                                 title="Cerrar Sesión"
+                                aria-label="Cerrar Sesión"
                             >
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>

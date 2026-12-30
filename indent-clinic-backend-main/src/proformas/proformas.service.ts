@@ -57,7 +57,7 @@ export class ProformasService {
       
       // Get patient to find their clinic if not provided
       const patient = await queryRunner.manager.findOne(Paciente as any, { where: { id: proforma.pacienteId } });
-      proforma.clinicaId = createProformaDto.clinicaId || (patient as any)?.clinicaId || null;
+      proforma.clinicaId = (patient as any)?.clinicaId || createProformaDto.clinicaId || null;
 
       proforma.fecha = createProformaDto.fecha
         ? createProformaDto.fecha.split('T')[0]
@@ -206,7 +206,10 @@ export class ProformasService {
       if (updateProformaDto.usuarioId) proforma.usuarioId = updateProformaDto.usuarioId; // Update registered user
 
       if (updateProformaDto.total !== undefined) proforma.total = updateProformaDto.total;
-      if (updateProformaDto.clinicaId !== undefined) proforma.clinicaId = updateProformaDto.clinicaId;
+      if (updateProformaDto.clinicaId !== undefined) {
+        const patient = await queryRunner.manager.findOne(Paciente as any, { where: { id: proforma.pacienteId } });
+        proforma.clinicaId = (patient as any)?.clinicaId || updateProformaDto.clinicaId;
+      }
 
       // Handle Signature update (Upload to Supabase if Base64, fallback to local storage)
       if (updateProformaDto['firma'] && updateProformaDto['firma'].startsWith('data:image')) {

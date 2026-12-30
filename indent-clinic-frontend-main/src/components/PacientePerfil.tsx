@@ -245,7 +245,7 @@ const PacientePerfil: React.FC = () => {
                             </div>
                         </div>
                     </div>
-                    <div className="flex items-center gap-4 flex-shrink-0">
+                    <div className="flex flex-wrap items-center gap-3 sm:gap-4 w-full md:w-auto flex-shrink-0">
                         {paciente.clasificacion && (
                             <div className="text-center pr-3 border-r border-white/20">
                                 <div className="text-[9px] text-blue-200 uppercase tracking-widest mb-0.5">Clasificación</div>
@@ -280,7 +280,7 @@ const PacientePerfil: React.FC = () => {
                 </div>
 
                 {/* Quick stats row */}
-                <div className="grid grid-cols-4 gap-2 mt-4 pt-4 border-t border-white/20">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4 pt-4 border-t border-white/20">
                     {[
                         { label: 'Citas', value: stats.citas, Icon: Calendar },
                         { label: 'Planes', value: stats.planes, Icon: CreditCard },
